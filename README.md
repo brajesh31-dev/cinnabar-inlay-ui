@@ -67,4 +67,6 @@ CHROME_PATH=/path/to/chromium npm run test:browser
 
 The gallery and standalone route are both checked. Screens, packages, and CDN distribution have not been hosted for this prototype.
 
+Further reading: [architecture](./docs/ARCHITECTURE.md) and [accessibility and interaction](./docs/ACCESSIBILITY.md).
+
 Original code and vector artwork. [MIT](./LICENSE). See [project notice](./NOTICE.md).
