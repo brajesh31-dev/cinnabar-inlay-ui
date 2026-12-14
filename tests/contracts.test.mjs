@@ -4,19 +4,25 @@ import {readFile} from "node:fs/promises";
 
 const root = new URL("../",import.meta.url);
 const read = path => readFile(new URL(path,root),"utf8");
-test("gallery and isolated demo use the same standalone module and element",async()=>{
-  const [gallery,demo] = await Promise.all(["index.html","pearl-fold/index.html"].map(read));
-  assert.match(gallery,/<script type="module" src="\.\/pearl-fold\/pearl-fold\.js">/);
-  assert.match(demo,/<script type="module" src="\.\/pearl-fold\.js">/);
-  for(const page of [gallery,demo]){
-    assert.match(page,/<inlay-pearl-fold(?:\s|>)/);
-    assert.doesNotMatch(page,/<(?:script|link)[^>]+(?:src|href)="https?:/i);
+test("gallery and isolated demos connect to the standalone modules",async()=>{
+  const [gallery,umbrella] = await Promise.all(["index.html","cinnabar-inlay-ui.js"].map(read));
+  assert.match(gallery,/<script type="module" src="\.\/cinnabar-inlay-ui\.js">/);
+  for(const slug of ["pearl-fold","seal-selector"]){
+    const demo=await read(slug+"/index.html");
+    assert.ok(demo.includes('src="./'+slug+'.js"'));
+    assert.ok(umbrella.includes('./'+slug+'/'+slug+'.js'));
+    for(const page of [gallery,demo]){
+      assert.ok(page.includes("<inlay-"+slug));
+      assert.doesNotMatch(page,/<(?:script|link)[^>]+(?:src|href)="https?:/i);
+    }
   }
 });
 test("package exports remain resolvable without dependencies",async()=>{
   const pkg=JSON.parse(await read("package.json"));
-  assert.equal(pkg.exports["./pearl-fold"],pkg.exports["."]);
-  assert.ok((await read(pkg.exports["."])).includes('class PearlFold'));
+  for(const [name,path] of Object.entries(pkg.exports)){
+    assert.ok(pkg.files.includes(path.slice(2)),name);
+    assert.match(await read(path),/export /);
+  }
   assert.equal(pkg.dependencies,undefined);
   assert.match(await read("LICENSE"),/Permission is hereby granted/);
 });
