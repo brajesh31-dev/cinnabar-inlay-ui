@@ -1,0 +1,14 @@
+import {copyFile,mkdir,readFile,rm,writeFile} from 'node:fs/promises';
+const controls=['pearl-fold','seal-selector','tea-timer'];
+const sha=process.env.GITHUB_SHA??null;
+if(sha!==null&&!/^[0-9a-f]{40}$/.test(sha))throw new Error('Invalid source revision');
+const {version}=JSON.parse(await readFile('package.json','utf8'));
+await rm('dist',{recursive:true,force:true});
+await mkdir('dist/docs',{recursive:true});
+for(const f of ['index.html','gallery.css','cinnabar-inlay-ui.js','LICENSE','NOTICE.md','README.md','docs/ARCHITECTURE.md','docs/ACCESSIBILITY.md'])await copyFile(f,'dist/'+f);
+for(const component of controls){
+  await mkdir('dist/'+component);
+  for(const f of ['index.html',component+'.js','README.md','LICENSE'])await copyFile(component+'/'+f,'dist/'+component+'/'+f);
+}
+await writeFile('dist/.nojekyll','');
+await writeFile('dist/version.json',JSON.stringify({version,sha})+'\n');
