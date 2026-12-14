@@ -21,12 +21,14 @@
     "seal-selector/seal-selector.js",
     "tea-timer/tea-timer.js",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "NOTICE.md"
   ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "build": "node tools/build.mjs",
     "test": "node --test tests/contracts.test.mjs",
     "test:browser": "node tests/chromium.mjs",
     "test:packages": "node tests/packages.mjs"
