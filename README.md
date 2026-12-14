@@ -1,10 +1,11 @@
 # Cinnabar Inlay UI
 
-A browser-native UI collection modeled on lacquerware and mother-of-pearl inlay. **This prototype implements Pearl Fold and Seal Selector.** Remaining instruments are documented as design studies, not advertised as installable APIs.
+A browser-native UI collection modeled on lacquerware and mother-of-pearl inlay. **This prototype implements Pearl Fold, Seal Selector and Tea Timer.** Remaining instruments are documented as design studies, not advertised as installable APIs.
 
 - [Try the gallery](#try-the-gallery)
 - [Use Pearl Fold](#use-pearl-fold)
 - [Use Seal Selector](#use-seal-selector)
+- [Use Tea Timer](#use-tea-timer)
 - [Motion and accessibility](#motion-and-accessibility)
 - [Check the project](#check-the-project)
 
@@ -43,6 +44,15 @@ The Boolean `open` property and attribute reflect the panel state. A native user
 
 A native radio group emits a bubbling, composed `inlay-change` with `event.detail.value` for user selection. Its form-associated host contributes the current value to `FormData`, honors disabled state and restores the initial value on form reset. Set `options` to a non-empty array of objects with distinct string `value`s, string `label`s and optional string `description`s to replace the sample choices. Its standalone demo is in [seal-selector/](./seal-selector/).
 
+## Use Tea Timer
+
+```html
+<script type="module" src="./tea-timer/tea-timer.js"></script>
+<inlay-tea-timer duration="180"></inlay-tea-timer>
+```
+
+The duration is in whole seconds (1–900). Calling `start()`, `pause()` or `reset()` matches the buttons. The `state` property is `ready`, `running`, `paused`, or `done`; `remaining` is in milliseconds. State transitions from start, pause, reset and natural completion emit bubbling, composed `inlay-timer` with `event.detail.state`. Setting a duration resets without a custom event. Removing a running element pauses the timer so it holds no background callback. The timer is not a background alarm and does not notify outside the page. Try the [standalone demo](./tea-timer/).
+
 ## Motion and accessibility
 
 The native `details` and `summary` handle expanded state, keyboard focus, touch, and content visibility. Use a short text label, and put interactive descendants in the body, not the label slot. The decorative SVG and status lettering are hidden from assistive technology. Normal motion has a latch twist, staggered sliding panels and a delayed shell reveal. Reduced motion shows the result directly. There is no animation loop.
@@ -51,6 +61,7 @@ The native `details` and `summary` handle expanded state, keyboard focus, touch,
 
 ```sh
 npm test
+npm run test:packages
 CHROME_PATH=/path/to/chromium npm run test:browser
 ```
 
