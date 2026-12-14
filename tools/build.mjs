@@ -5,7 +5,7 @@ if(sha!==null&&!/^[0-9a-f]{40}$/.test(sha))throw new Error('Invalid source revis
 const {version}=JSON.parse(await readFile('package.json','utf8'));
 await rm('dist',{recursive:true,force:true});
 await mkdir('dist/docs',{recursive:true});
-for(const f of ['index.html','gallery.css','cinnabar-inlay-ui.js','LICENSE','NOTICE.md','README.md','docs/ARCHITECTURE.md','docs/ACCESSIBILITY.md'])await copyFile(f,'dist/'+f);
+for(const f of ['index.html','gallery.css','cinnabar-inlay-ui.js','LICENSE','NOTICE.md','README.md','CHANGELOG.md','SECURITY.md','CONTRIBUTING.md','RELEASE.md','llms.txt','llm.txt','docs/ARCHITECTURE.md','docs/ACCESSIBILITY.md'])await copyFile(f,'dist/'+f);
 for(const component of controls){
   await mkdir('dist/'+component);
   for(const f of ['index.html',component+'.js','README.md','LICENSE'])await copyFile(component+'/'+f,'dist/'+component+'/'+f);
