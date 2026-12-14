@@ -1,6 +1,10 @@
 # Cinnabar Inlay UI
 
-A browser-native UI collection modeled on lacquerware and mother-of-pearl inlay. **This prototype implements Pearl Fold, Seal Selector and Tea Timer.** Remaining instruments are documented as design studies, not advertised as installable APIs.
+A browser-native UI collection modeled on lacquerware and mother-of-pearl inlay. Use Pearl Fold for disclosure, Seal Selector for a single form choice, or Tea Timer for a short in-page countdown.
+
+[Live gallery](https://brajesh31-dev.github.io/cinnabar-inlay-ui/) · [Architecture](docs/ARCHITECTURE.md) · [Release checklist](RELEASE.md)
+
+## Contents
 
 - [Try the gallery](#try-the-gallery)
 - [Use Pearl Fold](#use-pearl-fold)
@@ -65,7 +69,7 @@ npm run test:packages
 CHROME_PATH=/path/to/chromium npm run test:browser
 ```
 
-The gallery and standalone route are both checked. Screens, packages, and CDN distribution have not been hosted for this prototype.
+The gallery and standalone route are both checked. Local checks do not prove release or registry state. Check the exact version on the distribution channel you use.
 
 Further reading: [architecture](./docs/ARCHITECTURE.md) and [accessibility and interaction](./docs/ACCESSIBILITY.md).
 
