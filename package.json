@@ -1,0 +1,13 @@
+{
+  "name": "@brajesh31-dev/cinnabar-inlay-ui",
+  "version": "1.0.0",
+  "description": "Browser-native lacquer and mother-of-pearl UI instruments",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {"type":"git","url":"https://github.com/brajesh31-dev/cinnabar-inlay-ui.git"},
+  "exports": {".": "./pearl-fold/pearl-fold.js", "./pearl-fold": "./pearl-fold/pearl-fold.js"},
+  "files": ["pearl-fold/pearl-fold.js", "README.md", "LICENSE"],
+  "engines": {"node":">=22"},
+  "scripts": {"test":"node --test tests/contracts.test.mjs","test:browser":"node tests/chromium.mjs"}
+}
