@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/cinnabar-inlay-ui-tea-timer",
+  "version": "1.0.0",
+  "description": "Accessible on-page interval timer with measured lantern dial",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/cinnabar-inlay-ui.git",
+    "directory": "tea-timer"
+  },
+  "exports": {
+    ".": "./tea-timer.js"
+  },
+  "files": [
+    "tea-timer.js",
+    "README.md",
+    "LICENSE"
+  ]
+}
