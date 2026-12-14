@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/cinnabar-inlay-ui-pearl-fold",
+  "version": "1.0.0",
+  "description": "Native disclosure with original layered lacquer and shell vector artwork",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/cinnabar-inlay-ui.git",
+    "directory": "pearl-fold"
+  },
+  "exports": {
+    ".": "./pearl-fold.js"
+  },
+  "files": [
+    "pearl-fold.js",
+    "README.md",
+    "LICENSE"
+  ]
+}
