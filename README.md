@@ -1,9 +1,10 @@
 # Cinnabar Inlay UI
 
-A browser-native UI collection modeled on lacquerware and mother-of-pearl inlay. **Pearl Fold is the only implemented control at this stage.** Remaining instruments are documented as design studies, not advertised as installable APIs.
+A browser-native UI collection modeled on lacquerware and mother-of-pearl inlay. **This prototype implements Pearl Fold and Seal Selector.** Remaining instruments are documented as design studies, not advertised as installable APIs.
 
 - [Try the gallery](#try-the-gallery)
 - [Use Pearl Fold](#use-pearl-fold)
+- [Use Seal Selector](#use-seal-selector)
 - [Motion and accessibility](#motion-and-accessibility)
 - [Check the project](#check-the-project)
 
@@ -28,6 +29,19 @@ Open the root gallery in a browser, or open [Pearl Fold's standalone route](./pe
 ```
 
 The Boolean `open` property and attribute reflect the panel state. A native user toggle emits the bubbling, composed `inlay-toggle` event with `event.detail.open`. Programmatic property or attribute updates change state without emitting that custom event.
+
+## Use Seal Selector
+
+```html
+<script type="module" src="./seal-selector/seal-selector.js"></script>
+<form>
+  <inlay-seal-selector name="density" value="comfortable">
+    <span slot="label">Display density</span>
+  </inlay-seal-selector>
+</form>
+```
+
+A native radio group emits a bubbling, composed `inlay-change` with `event.detail.value` for user selection. Its form-associated host contributes the current value to `FormData`, honors disabled state and restores the initial value on form reset. Set `options` to a non-empty array of objects with distinct string `value`s, string `label`s and optional string `description`s to replace the sample choices. Its standalone demo is in [seal-selector/](./seal-selector/).
 
 ## Motion and accessibility
 
