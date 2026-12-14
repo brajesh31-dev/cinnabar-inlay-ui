@@ -122,12 +122,36 @@ try{
   assert.deepEqual(await run('state()'),[true,true]);
   assert.deepEqual(await run('changes'),[[true,true,true],[true,true,true]]);
   assert.equal(await run("(motion(),getComputedStyle(h.shadowRoot.querySelector('.content')).animationName,h.shadowRoot.getAnimations().length)"),0);
+  await open('/seal-selector/');
+  assert.equal(await run('!!customElements.get("inlay-seal-selector")&&!customElements.get("inlay-pearl-fold")'),true);
+  await run(`window.seal=document.querySelector('inlay-seal-selector');
+    window.form=document.querySelector('form');
+    window.radios=[...seal.shadowRoot.querySelectorAll('input')];
+    window.selection=[];
+    seal.addEventListener('inlay-change',e=>selection.push([e.detail.value,e.bubbles,e.composed]));
+    radios[1].focus();`);
+  assert.equal(await run('new FormData(form).get("density")'),'comfortable');
+  for(const type of ['rawKeyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+  assert.equal(await run('new FormData(form).get("density")'),'spacious');
+  assert.deepEqual(await run('selection'),[['spacious',true,true]]);
+  await run('form.reset()');
+  assert.equal(await run('new FormData(form).get("density")'),'comfortable');
+  const [sx,sy]=await run("(radios[0].closest('label').scrollIntoView({block:'center'}),[radios[0].getBoundingClientRect().x+radios[0].offsetWidth/2,radios[0].getBoundingClientRect().y+radios[0].offsetHeight/2])");
+  await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:sx,y:sy}]});
+  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await delay(100);
+  assert.equal(await run('new FormData(form).get("density")'),'compact');
+  assert.deepEqual(await run('selection'),[['spacious',true,true],['compact',true,true]]);
+  assert.equal(await run('seal.shadowRoot.getAnimations().length'),0);
+  assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
+  assert.equal(await run('(seal.setAttribute("disabled",""),new FormData(form).has("density"))'),false);
+  assert.equal(await run('(seal.removeAttribute("disabled"),new FormData(form).get("density"))'),'compact');
   assert.deepEqual(exceptions,[]);
   if(process.env.SCREENSHOT){
     const {data}=await cdp('Page.captureScreenshot',{format:'png'});
     await import('node:fs/promises').then(fs=>fs.writeFile(process.env.SCREENSHOT,Buffer.from(data,'base64')));
   }
-  console.log('Verified gallery and isolated disclosure, Space, staged latch/panels/shell, reflected state, mobile touch and instant reduced motion.');
+  console.log('Verified gallery, disclosure staging, isolated package entry points, mobile touch, reduced motion, native radio arrows, form submission, reset, and disabled state.');
 }finally{
   ws?.close();
   if(chrome.exitCode===null)chrome.kill();
