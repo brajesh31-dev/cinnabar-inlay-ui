@@ -7,7 +7,7 @@ const read = path => readFile(new URL(path,root),"utf8");
 test("gallery and isolated demos connect to the standalone modules",async()=>{
   const [gallery,umbrella] = await Promise.all(["index.html","cinnabar-inlay-ui.js"].map(read));
   assert.match(gallery,/<script type="module" src="\.\/cinnabar-inlay-ui\.js">/);
-  for(const slug of ["pearl-fold","seal-selector"]){
+  for(const slug of ["pearl-fold","seal-selector","tea-timer"]){
     const demo=await read(slug+"/index.html");
     assert.ok(demo.includes('src="./'+slug+'.js"'));
     assert.ok(umbrella.includes('./'+slug+'/'+slug+'.js'));
