@@ -1,0 +1,21 @@
+{
+  "name": "@brajesh31-dev/cinnabar-inlay-ui-seal-selector",
+  "version": "1.0.0",
+  "description": "Native form-associated choice group in carved seal plaques",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/cinnabar-inlay-ui.git",
+    "directory": "seal-selector"
+  },
+  "exports": {
+    ".": "./seal-selector.js"
+  },
+  "files": [
+    "seal-selector.js",
+    "README.md",
+    "LICENSE"
+  ]
+}
