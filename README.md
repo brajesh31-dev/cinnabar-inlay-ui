@@ -13,6 +13,7 @@ A browser-native UI collection modeled on lacquerware and mother-of-pearl inlay.
 - [Use Seal Selector](#use-seal-selector)
 - [Use Tea Timer](#use-tea-timer)
 - [Motion and accessibility](#motion-and-accessibility)
+- [Install from GitHub Packages](#install-from-github-packages)
 - [Check the project](#check-the-project)
 
 ## Try the gallery
@@ -62,6 +63,19 @@ The duration is in whole seconds (1–900). Calling `start()`, `pause()` or `res
 ## Motion and accessibility
 
 The native `details` and `summary` handle expanded state, keyboard focus, touch, and content visibility. Use a short text label, and put interactive descendants in the body, not the label slot. The decorative SVG and status lettering are hidden from assistive technology. Normal motion has a latch twist, staggered sliding panels and a delayed shell reveal. Reduced motion shows the result directly. There is no animation loop.
+
+## Install from GitHub Packages
+
+Configure the `@brajesh31-dev` scope for GitHub Packages and authenticate in your package manager before installing. Select the control you use:
+
+| Control | Install command |
+| --- | --- |
+| Pearl Fold | `npm install @brajesh31-dev/cinnabar-inlay-ui-pearl-fold` |
+| Seal Selector | `npm install @brajesh31-dev/cinnabar-inlay-ui-seal-selector` |
+| Tea Timer | `npm install @brajesh31-dev/cinnabar-inlay-ui-tea-timer` |
+| All three | `npm install @brajesh31-dev/cinnabar-inlay-ui` |
+
+Import the installed browser module on the client. If you need the same three instruments but a single import only, the final row registers all of them. The native form-associated Seal Selector requires browser support for `ElementInternals`. When integrating into a server-rendered app, import during client hydration.
 
 ## Check the project
 
