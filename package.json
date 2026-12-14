@@ -5,9 +5,30 @@
   "type": "module",
   "license": "MIT",
   "author": "Brajesh Kumar",
-  "repository": {"type":"git","url":"https://github.com/brajesh31-dev/cinnabar-inlay-ui.git"},
-  "exports": {".": "./cinnabar-inlay-ui.js", "./pearl-fold": "./pearl-fold/pearl-fold.js", "./seal-selector": "./seal-selector/seal-selector.js"},
-  "files": ["cinnabar-inlay-ui.js", "pearl-fold/pearl-fold.js", "seal-selector/seal-selector.js", "README.md", "LICENSE"],
-  "engines": {"node":">=22"},
-  "scripts": {"test":"node --test tests/contracts.test.mjs","test:browser":"node tests/chromium.mjs"}
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/cinnabar-inlay-ui.git"
+  },
+  "exports": {
+    ".": "./cinnabar-inlay-ui.js",
+    "./pearl-fold": "./pearl-fold/pearl-fold.js",
+    "./seal-selector": "./seal-selector/seal-selector.js",
+    "./tea-timer": "./tea-timer/tea-timer.js"
+  },
+  "files": [
+    "cinnabar-inlay-ui.js",
+    "pearl-fold/pearl-fold.js",
+    "seal-selector/seal-selector.js",
+    "tea-timer/tea-timer.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/contracts.test.mjs",
+    "test:browser": "node tests/chromium.mjs",
+    "test:packages": "node tests/packages.mjs"
+  }
 }
