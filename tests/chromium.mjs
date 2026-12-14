@@ -146,12 +146,43 @@ try{
   assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
   assert.equal(await run('(seal.setAttribute("disabled",""),new FormData(form).has("density"))'),false);
   assert.equal(await run('(seal.removeAttribute("disabled"),new FormData(form).get("density"))'),'compact');
+  await open('/tea-timer/');
+  assert.equal(await run('!!customElements.get("inlay-tea-timer")&&!customElements.get("inlay-pearl-fold")'),true);
+  await run(`window.tea=document.querySelector('inlay-tea-timer');
+    window.starter=tea.shadowRoot.querySelector('.run');
+    window.reset=tea.shadowRoot.querySelector('.reset');
+    window.timeread=tea.shadowRoot.querySelector('output');
+    window.timerEvents=[];
+    tea.addEventListener('inlay-timer',e=>timerEvents.push([e.detail.state,e.bubbles,e.composed]));
+    tea.duration=2;
+    starter.focus();`);
+  assert.equal(await run('timeread.value'),'0:02');
+  for(const type of ['rawKeyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,key:' ',code:'Space',windowsVirtualKeyCode:32});
+  assert.equal(await run('tea.state'),'running');
+  await delay(260);
+  for(const type of ['rawKeyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,key:' ',code:'Space',windowsVirtualKeyCode:32});
+  const paused=await run('tea.remaining');
+  assert.ok(paused>0&&paused<2000);
+  await delay(130);
+  assert.equal(await run('tea.remaining'),paused);
+  const [tx,ty]=await run("(starter.scrollIntoView({block:'center'}),[starter.getBoundingClientRect().x+starter.offsetWidth/2,starter.getBoundingClientRect().y+starter.offsetHeight/2])");
+  await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:tx,y:ty}]});
+  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  for(let i=0;i<40;i++){if(await run('tea.state==="done"'))break;await delay(90);}
+  assert.equal(await run('tea.state'),'done');
+  assert.equal(await run('timeread.value'),'0:00');
+  assert.equal(await run('tea.shadowRoot.querySelector("[role=status]").textContent'),'Time is up.');
+  assert.equal(await run('tea.shadowRoot.getAnimations().length'),0);
+  await run('reset.click()');
+  assert.deepEqual(await run('timerEvents'),[['running',true,true],['paused',true,true],['running',true,true],['done',true,true],['ready',true,true]]);
+  assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
+  assert.equal(await run("(tea.start(),tea.remove(),tea.state)"),'paused');
   assert.deepEqual(exceptions,[]);
   if(process.env.SCREENSHOT){
     const {data}=await cdp('Page.captureScreenshot',{format:'png'});
     await import('node:fs/promises').then(fs=>fs.writeFile(process.env.SCREENSHOT,Buffer.from(data,'base64')));
   }
-  console.log('Verified gallery, disclosure staging, isolated package entry points, mobile touch, reduced motion, native radio arrows, form submission, reset, and disabled state.');
+  console.log('Verified gallery, disclosure staging, isolated package entry points, mobile touch, reduced motion, native radio arrows, form submission/reset/disabled, and timer pause/resume/completion/cleanup.');
 }finally{
   ws?.close();
   if(chrome.exitCode===null)chrome.kill();
