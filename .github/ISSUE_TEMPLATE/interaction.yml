@@ -1,0 +1,22 @@
+name: Interaction or browser bug
+description: Report a control or gallery that behaves unexpectedly.
+title: "[Bug]: "
+body:
+  - type: dropdown
+    id: control
+    attributes:
+      label: Control
+      options:
+        - Pearl Fold
+        - Seal Selector
+        - Tea Timer
+        - Gallery or package
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and expected result
+      description: Include version, route, browser, pointer or key sequence and whether reduced motion was enabled.
+    validations:
+      required: true
