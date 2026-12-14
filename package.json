@@ -9,6 +9,8 @@
     "type": "git",
     "url": "https://github.com/brajesh31-dev/cinnabar-inlay-ui.git"
   },
+  "homepage": "https://brajesh31-dev.github.io/cinnabar-inlay-ui/",
+  "sideEffects": true,
   "exports": {
     ".": "./cinnabar-inlay-ui.js",
     "./pearl-fold": "./pearl-fold/pearl-fold.js",
