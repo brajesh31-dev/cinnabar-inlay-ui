@@ -1,5 +1,7 @@
 # Cinnabar Inlay UI
 
+![An original hexagonal mother-of-pearl rosette on carved red lacquer](assets/lacquer-inlay.svg)
+
 A browser-native UI collection modeled on lacquerware and mother-of-pearl inlay. Use Pearl Fold for disclosure, Seal Selector for a single form choice, or Tea Timer for a short in-page countdown.
 
 [Live gallery](https://brajesh31-dev.github.io/cinnabar-inlay-ui/) · [Architecture](docs/ARCHITECTURE.md) · [Release checklist](RELEASE.md)
