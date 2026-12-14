@@ -7,7 +7,7 @@
 <meta name="description" content="A lacquerware studio of practical, browser-native UI instruments with original mother-of-pearl vector art.">
 <title>Cinnabar Inlay UI</title>
 <link rel="stylesheet" href="./gallery.css">
-<script type="module" src="./pearl-fold/pearl-fold.js"></script>
+<script type="module" src="./cinnabar-inlay-ui.js"></script>
 </head>
 <body>
 <header class="intro">
@@ -21,11 +21,14 @@
   <div class="entry-header"><div><div class="plate">01 / PEARL FOLD</div><h2 id="entry-heading">A sliding disclosure</h2></div><a href="./pearl-fold/">Standalone demo</a></div>
   <inlay-pearl-fold><span slot="label">Care instructions</span><p>Wipe with a soft, dry cloth. Keep shell-inlaid surfaces out of direct afternoon sun and avoid harsh cleaners.</p></inlay-pearl-fold>
 </section>
+<section class="entry next" aria-labelledby="seal-heading">
+  <div class="entry-header"><div><div class="plate">02 / SEAL SELECTOR</div><h2 id="seal-heading">Choose a display density</h2></div><a href="./seal-selector/">Standalone demo</a></div>
+  <form><inlay-seal-selector name="density" value="comfortable"></inlay-seal-selector></form>
+</section>
 <section class="next entry" aria-labelledby="next-heading">
   <h2 id="next-heading">Next studies</h2>
   <p>Designs not yet part of this prototype.</p>
   <dl>
-    <dt>Seal Selector</dt><dd>Choose one setting among matching native radio options. The selected plaque seats into a carved plate.</dd>
     <dt>Tea Timer</dt><dd>Set a duration and start, pause or reset it. Measured notches act as a readable remaining-time dial.</dd>
     <dt>Inlay Order</dt><dd>Reorder a small collection with up/down buttons, without dragging or relying on visual position alone.</dd>
   </dl>
