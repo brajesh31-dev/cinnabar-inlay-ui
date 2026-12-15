@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve,sep} from 'node:path';
 import assert from 'node:assert/strict';
 
-const root=resolve('.');
+const root=resolve(process.env.INLAY_SITE||'.');
 const browser=process.env.CHROME_PATH||process.env.CHROMIUM_BIN||'chromium';
 const profile=await mkdtemp(join(tmpdir(),'inlay-browser-'));
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
@@ -177,6 +177,20 @@ try{
   assert.deepEqual(await run('timerEvents'),[['running',true,true],['paused',true,true],['running',true,true],['done',true,true],['ready',true,true]]);
   assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
   assert.equal(await run("(tea.start(),tea.remove(),tea.state)"),'paused');
+  await open('/examples/preference-tray/');
+  assert.equal(await run("document.querySelector('#state').textContent"),'No form data read yet.');
+  await run("document.querySelector('#tray').requestSubmit()");
+  assert.equal(await run("document.querySelector('#state').textContent"),'Density: comfortable.');
+  await run("document.querySelector('inlay-seal-selector').shadowRoot.querySelector('input[value=spacious]').focus()");
+  for(const type of ['rawKeyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,key:' ',code:'Space',windowsVirtualKeyCode:32});
+  await run("document.querySelector('#tray').requestSubmit()");
+  assert.equal(await run("document.querySelector('#state').textContent"),'Density: spacious.');
+  await run("document.querySelector('#enable').click();document.querySelector('#tray').requestSubmit()");
+  assert.equal(await run("document.querySelector('#state').textContent"),'Density omitted (disabled).');
+  await run("document.querySelector('#tray').reset()");
+  await run("document.querySelector('#tray').requestSubmit()");
+  assert.equal(await run("document.querySelector('#state').textContent"),'Density: comfortable.');
+  assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
   assert.deepEqual(exceptions,[]);
   if(process.env.SCREENSHOT){
     const {data}=await cdp('Page.captureScreenshot',{format:'png'});
