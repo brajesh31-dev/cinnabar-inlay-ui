@@ -18,3 +18,22 @@ flowchart LR
 - **Tea Timer:** the running state holds a monotonic deadline. Periodic updates derive elapsed time from that deadline, rather than subtracting a guessed interval. Pause captures current remaining time; disconnect clears the callback. The ring and lamp respond to the same value as the visible count.
 
 Static checking covers relative entries and export paths. Chromium tests run on the actual gallery and the isolated demo routes. The package test creates tarballs, installs each offline into a temporary directory, and checks that an independent import registers only its own tag.
+
+
+## Timer lifecycle and host boundary
+
+```mermaid
+stateDiagram-v2
+  [*] --> Ready
+  Ready --> Running: Start
+  Running --> Paused: Pause or disconnect
+  Paused --> Running: Resume
+  Running --> Done: Deadline reached
+  Done --> Ready: Reset
+  Paused --> Ready: Reset
+  Running --> Ready: Reset or duration change
+```
+
+Seal Selector's form-associated host is not a duplicate field; native `FormData` reads one named value and omits it when disabled through a fieldset. The [preference tray](../examples/preference-tray/index.html) uses both Pearl Fold and Seal Selector without importing Tea Timer. The example keeps local data in the DOM only.
+
+The static builder constructs the repository-relative layout and writes the exact SHA. CI serves that built tree, so an omitted docs or example route cannot hide behind the source checkout. Release ZIP contents, package exports and the live Pages tree have different purposes; review [Verification](VERIFICATION.md) and [Release](../RELEASE.md) independently.
