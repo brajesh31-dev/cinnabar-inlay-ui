@@ -1,10 +1,12 @@
 # Cinnabar Inlay UI
 
-Browser-native, MIT-licensed controls with original lacquer and mother-of-pearl SVG artwork.
+> Three standalone native Web Components inspired by lacquer and mother-of-pearl: Pearl Fold disclosure, form-associated Seal Selector, and an on-page Tea Timer. The library does not require runtime dependencies.
 
-- [API and integration](README.md)
-- [Architecture and event boundaries](docs/ARCHITECTURE.md)
-- [Motion and accessibility](docs/ACCESSIBILITY.md)
-- [Pearl Fold disclosure](pearl-fold/README.md)
-- [Seal Selector form control](seal-selector/README.md)
-- [Tea Timer](tea-timer/README.md)
+- [Documentation index](docs/README.md)
+- [Quickstart](QUICKSTART.md)
+- [API](docs/API.md)
+- [Integration](docs/INTEGRATION.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Choreography](docs/CHOREOGRAPHY.md)
+- [Accessibility](docs/ACCESSIBILITY.md)
+- [Verification](docs/VERIFICATION.md)
