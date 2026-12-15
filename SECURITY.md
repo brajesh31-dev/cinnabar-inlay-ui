@@ -1,7 +1,7 @@
-# Security
+# Security policy
 
-If you find a vulnerability, use [private reporting in this repository](https://github.com/brajesh31-dev/cinnabar-inlay-ui/security/advisories/new), not a public issue. Include the release or commit, affected entry point, and a description of its impact without submitting real credentials or user data.
+Use [private GitHub vulnerability reporting](https://github.com/brajesh31-dev/cinnabar-inlay-ui/security/advisories/new) where available. If unavailable, use a private contact explicitly listed by the maintainer. Do not post sensitive findings or actual secrets in Issues. Revoke exposed credentials promptly and use approved rotation procedures.
 
-The components run in the browser, make no external network requests, and use static component templates. In an integration, sanitize untrusted application content before placing it into any slots; the components do not define your application’s input policy. The timer is not a trusted server-side scheduler or a background alarm.
+Include the exact source or package version, browser or installation channel, impact and a small redacted description. These browser modules do not transmit form data; host code reading composed events and form values has its own security and privacy obligations. Do not treat form association or Shadow DOM as a permission boundary. Read [Privacy](PRIVACY.md) for integration scope.
 
-The release review includes dependency checks, automated code and secret scanning, and a malware scan. A passing check is evidence for the tested source, not a promise about future versions.
+Review exact CodeQL, history secret scan and malware outcomes together with native Code Scanning, Secret Scanning, Malware and Dependabot dashboards. Retain attribution, verify package contents and keep deploy/registry permissions narrow. A successful scan is a scoped result, not an absolute guarantee. See [Dependency policy](docs/DEPENDENCY_POLICY.md) and [Release](RELEASE.md).
