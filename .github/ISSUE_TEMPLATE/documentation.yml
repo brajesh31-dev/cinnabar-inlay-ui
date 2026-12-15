@@ -1,0 +1,27 @@
+name: Documentation report
+description: Point to a broken link, misleading instruction, or incomplete example
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional values and keep private data out of issues.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Give the exact page and heading."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: "What command or step did you try?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected outcome
+      description: "What would make the example accurate?"
+    validations:
+      required: true
