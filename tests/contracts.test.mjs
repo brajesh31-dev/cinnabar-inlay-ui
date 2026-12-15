@@ -26,3 +26,5 @@ test("package exports remain resolvable without dependencies",async()=>{
   assert.equal(pkg.dependencies,undefined);
   assert.match(await read("LICENSE"),/Permission is hereby granted/);
 });
+
+import './docs.test.mjs';
