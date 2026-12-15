@@ -1,0 +1,27 @@
+name: Feature request
+description: Describe a user task the current controls do not support
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional values and keep private data out of issues.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: "Who is trying to do what?"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: "Which existing element comes closest?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected outcome
+      description: "What outcome should be possible with keyboard, touch and reduced motion?"
+    validations:
+      required: true
